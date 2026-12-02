@@ -1,7 +1,7 @@
 const { neon } = require('@neondatabase/serverless');
 const { createHash, timingSafeEqual } = require('crypto');
-const EDIT_PASS_HASH = createHash('sha256').update('001').digest();
-function validEditKey(value) {const hash=createHash('sha256').update(String(value||'')).digest();return timingSafeEqual(hash,EDIT_PASS_HASH);}
+const EDIT_PASS_HASH = process.env.KPI_EDIT_PASSKEY ? createHash('sha256').update(process.env.KPI_EDIT_PASSKEY).digest() : null;
+function validEditKey(value) {if (!EDIT_PASS_HASH) return false; const hash=createHash('sha256').update(String(value||'')).digest();return timingSafeEqual(hash,EDIT_PASS_HASH);}
 
 module.exports = async function handler(req, res) {
   try {
